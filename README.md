@@ -12,8 +12,7 @@ one.
 The GIF above is a real run against a local `kind` cluster: a Deployment
 whose pod's readiness probe always fails (so it stays `0/1 Running`
 forever), and `multicloud_healer.controller` detecting it and restarting it,
-repeatedly. This is a proof of concept run locally, not a claim of running
-against a production EKS or GKE cluster. Node remediation (cordon + drain)
+repeatedly. Node remediation (cordon + drain)
 is real code exercised by unit tests against a fake clientset, since safely
 demonstrating a node going NotReady against a single-node kind cluster would
 take the whole cluster down with it; see `tests/test_controller.py` and
